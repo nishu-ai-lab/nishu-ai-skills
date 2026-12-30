@@ -1,0 +1,62 @@
+Personal Learning and Non-Commercial Use License
+个人学习与非商业使用许可协议
+
+Copyright (c) 2026 NiShu / Yiming AI (nishu-ai-lab)
+
+This repository and skill collection are source-available for personal learning,
+research, and non-commercial personal workflow use only.
+
+Permission is granted to view, clone, study, and privately modify these skills
+for personal non-commercial purposes, subject to all of the following conditions:
+
+1. No commercial or organizational use without prior written permission.
+   You may not use this repository or any of its skills, prompts, scripts, or
+   derivative works for any company, enterprise, team, or organizational
+   deployment, internal business operations, client delivery, paid consulting
+   or training, SaaS/product integration, resale, rental, sublicensing, or any
+   other revenue-generating or commercial purpose without prior explicit
+   written authorization from the copyright holder (NiShu / Yiming AI).
+
+   An inquiry, message, or contact request does not grant permission; company
+   or commercial use is permitted only after explicit written authorization is
+   received from the copyright holder.
+
+2. No public redistribution as a competing or packaged product.
+   You may fork for personal study, but you may not republish, mirror, package,
+   or market this repository or any derivative work as a public skill
+   collection, template bundle, marketplace listing, SaaS component, agency
+   deliverable, course asset, or internal company toolkit without prior
+   written permission.
+
+3. Preserve attribution and license notice.
+   Any permitted private fork, local copy, or excerpt must retain this
+   copyright and license notice intact.
+
+4. Respect third-party licenses.
+   Where any skill invokes or integrates external tools or third-party
+   open-source components, their respective original licenses and notices
+   remain in full effect.
+
+5. Privacy and compliance responsibility.
+   Do not commit real cookies, API keys, tokens, credentials, proprietary
+   company financials, or customer personal data. Use only on data you are
+   legally authorized to access.
+
+DISCLAIMER:
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR SECURITY. IN NO EVENT
+SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM THE USE OF THESE MATERIALS.
+
+---
+
+【中文核心摘要（具有同等约束力）】
+
+本仓库 / 技能包采用「源码开放 · 仅限个人学习与非商业自用」许可协议：
+
+1. 允许范围：个人可在非商业前提下免费查看、克隆、学习、研究及用于个人非盈利工作流。
+2. 公司与商用限制：未经版权方（倪叔 / 翼明 AI / nishu-ai-lab）事先书面授权，任何公司、企业、机构或团队不得用于内部业务部署、日常经营、客户交付、付费培训/陪跑、产品集成、转售或任何商业盈利用途。
+3. 禁止打包再分发：未经书面授权，不得将本仓库或衍生作品打包为公开技能合集、模板包、应用市场商品、课程附件或企业内部工具库对外传播或二次分发。
+4. 授权方式：如需公司/团队使用或商业授权，请通过 GitHub 仓库主页（https://github.com/nishu-ai-lab/nishu-ai-skills）或直接联系版权方本人获取正式书面许可；发起咨询本身不构成自动授权。
+5. 保留署名与合规自负：允许范围内的个人使用与复刻须完整保留本许可声明；使用者须自行遵守数据合规与隐私保护要求。

@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+
+# Compiled local binaries
+skills/yiming-commercial-face-three-view/scripts/face_measure
+skills/yiming-video-to-live-photo/scripts/.bin/
+
+# Local test / scratch outputs
+*.log
+tmp/
+out/
+moments_workspace/
+media_sort_preview/
