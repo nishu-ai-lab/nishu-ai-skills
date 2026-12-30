@@ -1,0 +1,4 @@
+interface:
+  display_name: "服装企业知识库与 CEO 经营驾驶舱（yiming-ceo-cockpit）"
+  short_description: "原 7 合 1 一体化服装经营中枢：六大知识库、数据底座、离线 6 板块 HTML 驾驶舱、日报周报归因与定时简报"
+  default_prompt: "请用 $yiming-ceo-cockpit 帮我初始化服装企业六大知识库和经营数据底座，导入最新销售与货盘报表并生成离线可打开的 CEO 经营驾驶舱 HTML。"
