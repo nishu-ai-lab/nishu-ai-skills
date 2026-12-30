@@ -1,0 +1,4 @@
+interface:
+  display_name: "WorkBuddy 每日自动签到（含环境体检、台账核验与定时补签）"
+  short_description: "通过本机已登录 WorkBuddy 安全幂等签到领积分，带全链路体检、7天真实台账核验与 macOS 休眠补签定时"
+  default_prompt: "请用 $yiming-wb-daily-checkin 先跑一次状态检查或环境体检；若 WorkBuddy 已运行且今日未签，则幂等执行签到并汇报到账积分与连签天数。"
