@@ -1,0 +1,4 @@
+interface:
+  display_name: "视频转实况图（Apple .pvt + 通用动态 JPG）"
+  short_description: "将本地视频一键转为苹果原生 .pvt 实况包与单文件动态 JPG，支持小红书实况拼图与自动校验"
+  default_prompt: "请用 $yiming-video-to-live-photo 把这个视频转成苹果 .pvt 和通用单文件动态 JPG 双格式实况图，并检查所有校验项通过。"
