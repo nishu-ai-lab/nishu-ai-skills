@@ -1,0 +1,4 @@
+interface:
+  display_name: "视频元数据与编码指纹无损清洗（yiming-video-clean）"
+  short_description: "本地无损体检并清除 MP4/MOV/M4V 中的 C2PA、AIGC 元数据、编码器指纹与 SEI，自动复检"
+  default_prompt: "请用 $yiming-video-clean 先检查这个视频是否存在 C2PA、AIGC 元数据或编码器指纹，再按需输出无损清洗副本并复检通过。"
