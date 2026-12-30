@@ -1,0 +1,4 @@
+interface:
+  display_name: "服装商品与货盘经营判断（yiming-judge-products）"
+  short_description: "分析服装款/色/码结构、动销率、售罄率、退货率与净实收，给出追单/修复/清仓/止损判断"
+  default_prompt: "请用 $yiming-judge-products 基于我上传的服装商品与货盘报表，区分拍下额、退货率与净实收，列出主力款的放大追单、修复优化、限时清仓与止损候选。"
