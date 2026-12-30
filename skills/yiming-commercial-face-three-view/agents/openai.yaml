@@ -1,0 +1,4 @@
+interface:
+  display_name: "商业模特人脸三视图（原毛孔无损保真 · 适配生图与生视频）"
+  short_description: "用口语聊选角、分图借鉴五官、按版本修脸和核验肤质，支持三视图"
+  default_prompt: "用 $yiming-commercial-face-three-view 看已有需求，直接在聊天里问最影响结果的一两句话，等我回答。接受口语，不弹窗。分开确认骨相、脸长、表情和肤质，改图只改指定项。需要生图时按用户指定或用当前应用已有的生图能力。"
