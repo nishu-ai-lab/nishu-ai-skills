@@ -1,0 +1,4 @@
+interface:
+  display_name: "服装内容与渠道经营判断（yiming-judge-content）"
+  short_description: "连接服装单款成交与图文/短视频/直播内容、投流效率、上身视觉卖点与单款爆文复测级别"
+  default_prompt: "请用 $yiming-judge-content 基于我上传的服装内容与成交报表，按款号与内容去重核验真实贡献、漏斗效率与可复制机制，缺广告消耗时不编造 ROAS。"
