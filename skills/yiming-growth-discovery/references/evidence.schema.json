@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "apparel Evidence Batch",
+  "description": "统一事实证据结构示例。所有可缺失字段统一为可空值；不要以格式正确替代事实验证。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_name", "research_scope", "records", "unknowns"],
+  "properties": {
+    "task_name": {"type": "string"},
+    "research_scope": {"type": "string"},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id", "source_type", "source_url", "created_at", "platform",
+          "sampling_scope_id", "subtrack", "raw_text_excerpt", "identity",
+          "identity_quote", "identity_status", "main_scene", "specific_moment",
+          "main_brand", "content_type", "observed_behavior", "friction",
+          "emotion_hypothesis", "emotion_grade", "alternative_explanation",
+          "product_match", "quality_flags"
+        ],
+        "properties": {
+          "source_id": {"type": "string"},
+          "source_type": {"type": "string", "enum": ["review", "buyer_qa", "social_note", "search_trend", "identity_source", "order_or_service", "other"]},
+          "source_url": {"type": ["string", "null"]},
+          "created_at": {"type": ["string", "null"]},
+          "platform": {"type": ["string", "null"]},
+          "sampling_scope_id": {"type": ["string", "null"]},
+          "subtrack": {"type": ["string", "null"]},
+          "raw_text_excerpt": {"type": ["string", "null"]},
+          "identity": {"type": ["string", "null"]},
+          "identity_quote": {"type": ["string", "null"]},
+          "identity_status": {"type": "string", "enum": ["explicit", "inferred", "unknown"]},
+          "main_scene": {"type": ["string", "null"]},
+          "specific_moment": {"type": ["string", "null"]},
+          "main_brand": {"type": ["string", "null"]},
+          "content_type": {"type": "string", "enum": ["brand_official", "creator_commercial", "organic_ugc", "unknown"]},
+          "observed_behavior": {"type": ["string", "null"]},
+          "friction": {"type": ["string", "null"]},
+          "emotion_hypothesis": {"type": ["string", "null"]},
+          "emotion_grade": {"type": "string", "enum": ["A", "B", "C", "U"]},
+          "alternative_explanation": {"type": ["string", "null"]},
+          "product_match": {"type": ["string", "null"]},
+          "quality_flags": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "unknowns": {"type": "array", "items": {"type": "string"}}
+  }
+}

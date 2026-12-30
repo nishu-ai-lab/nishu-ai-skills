@@ -1,0 +1,6 @@
+﻿sampling_scope_id,subtrack,scene,time_window,main_brand,brand_note_n,scene_note_N,sample_share_pct
+DEMO-A,雨靴,川西旅行,演示窗口,品牌乙,1,2,50.00
+DEMO-A,雨靴,川西旅行,演示窗口,品牌甲,1,2,50.00
+DEMO-A,雨靴,雨后城市通勤,演示窗口,品牌甲,2,4,50.00
+DEMO-A,雨靴,雨后城市通勤,演示窗口,多品牌对比,1,4,25.00
+DEMO-A,雨靴,雨后城市通勤,演示窗口,未知,1,4,25.00

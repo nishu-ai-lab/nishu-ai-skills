@@ -1,0 +1,9 @@
+source_id,sampling_scope_id,subtrack,scene,time_window,main_brand,is_relevant
+EX01,DEMO-A,雨靴,雨后城市通勤,演示窗口,品牌甲,1
+EX02,DEMO-A,雨靴,雨后城市通勤,演示窗口,品牌甲,1
+EX03,DEMO-A,雨靴,雨后城市通勤,演示窗口,未知,1
+EX04,DEMO-A,雨靴,雨后城市通勤,演示窗口,多品牌对比,1
+EX05,DEMO-A,雨靴,川西旅行,演示窗口,品牌乙,1
+EX06,DEMO-A,雨靴,川西旅行,演示窗口,品牌甲,1
+EX02,DEMO-A,雨靴,雨后城市通勤,演示窗口,品牌甲,1
+EX07,DEMO-A,雨靴,城市穿搭,演示窗口,品牌甲,0

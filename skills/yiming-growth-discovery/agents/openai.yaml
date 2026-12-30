@@ -1,0 +1,4 @@
+interface:
+  display_name: "服装外部增量机会发现（yiming-growth-discovery）"
+  short_description: "服装企业 14 模块外部增量取证总技能：差评/买前问答/社媒情绪/竞争地图/搜索趋势/双引擎跨品类探索/14天验证卡"
+  default_prompt: "请用 $yiming-growth-discovery 帮我分析我上传的服装差评、买前问答、社媒笔记或搜索词表，先做数据清洗与审计，再按证据分级输出可验证的外部增量机会卡。"
