@@ -1,0 +1,4 @@
+interface:
+  display_name: "原画质副本 2.0"
+  short_description: "离线检查图片来源和内容凭证，批量另存原画质副本并核对像素与方向"
+  default_prompt: "请用 $yiming-png-lossless-copy 批量另存原画质副本，保留原文件并生成中文核验报告。"
