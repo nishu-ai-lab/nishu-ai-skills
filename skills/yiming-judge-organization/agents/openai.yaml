@@ -1,0 +1,4 @@
+interface:
+  display_name: "服装组织与资源配置判断（yiming-judge-organization）"
+  short_description: "排查服装选款/拍摄/剪辑/投放/客服/翻单供应链产能瓶颈与授权卡点，按现行口径核验绩效"
+  default_prompt: "请用 $yiming-judge-organization 围绕当前优先增长动作，排查我们服装团队在选款、视觉、内容、投放、客服与供应链翻单上的产能和协作瓶颈，不盲目建议招聘。"
