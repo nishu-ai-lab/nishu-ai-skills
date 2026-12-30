@@ -1,0 +1,4 @@
+interface:
+  display_name: "服装社媒内容洞察与爆款生产（yiming-content-studio）"
+  short_description: "9 模块服装内容闭环：竞品爆款因子、翼明自有七阶段决策路径、长尾词、词库框架、封面/视频SOP、AI生图与运营三件套"
+  default_prompt: "请用 $yiming-content-studio 基于我上传的服装爆款笔记或参考视频，按翼明七阶段消费者决策路径（Match→Action）做证据分层拆解，并输出可复用的内容框架与补强建议。"
