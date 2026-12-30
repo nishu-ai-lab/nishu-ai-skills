@@ -1,0 +1,4 @@
+interface:
+  display_name: "服装老板高阶战略与复盘指令集（yiming-ceo-strategy）"
+  short_description: "5 大老板高阶模块：原点穿衣人群、激增生活方式身份与情绪看板、6类搜索矩阵、杠杆胜负手、换季查账与团队成长复盘"
+  default_prompt: "请用 $yiming-ceo-strategy 帮我结合公司现有服装业务资料，反推真正买单的原点穿衣人群与未满足的确定性情绪，并锁定下一阶段最值得 All in 的唯一胜负手。"
