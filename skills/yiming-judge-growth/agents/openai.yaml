@@ -1,0 +1,4 @@
+interface:
+  display_name: "服装经营增长判断总控（yiming-judge-growth）"
+  short_description: "调度货盘/内容/组织三账，测算月度与换季业绩可达区间、目标缺口并产出 1–3 个老板拍板决策卡"
+  default_prompt: "请用 $yiming-judge-growth 结合我上传的服装月度经营数据与阶段目标，调度商品、内容、组织三账测算目标缺口，并给出未来 30 天最优先的 1–3 个动作决策卡。"
