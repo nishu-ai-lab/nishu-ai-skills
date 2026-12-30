@@ -1,0 +1,4 @@
+interface:
+  display_name: "朋友圈内容创作与成稿质检（去 AI 味 · 证据溯源 · 改稿复盘）"
+  short_description: "基于真实素材与个人风格写可直接复制的朋友圈草稿，内置去 AI 味/脱敏/配图格数机械质检与发布后改稿学习闭环"
+  default_prompt: "请用 $yiming-moments-writing 先核对我的真实素材和角度，写一条去 AI 味、可直接复制的第一人称朋友圈草稿，并用内置质检脚本复核正文无 Markdown、无敏感信息和配图合规后再交付。"
