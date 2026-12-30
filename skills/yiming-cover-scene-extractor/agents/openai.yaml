@@ -1,0 +1,4 @@
+interface:
+  display_name: "封面图纯净空场景提取（四段式精拆）"
+  short_description: "将爆款封面图中的人物、私物、投影、倒影、路人与文字水印彻底清除，1:1 提取纯净空场景底图"
+  default_prompt: "请用 $yiming-cover-scene-extractor 帮我把这张封面图的背景人物和文字水印扒干净，先做 5 项读图排查，输出可直接复制的四段式抠空场景提示词。"
