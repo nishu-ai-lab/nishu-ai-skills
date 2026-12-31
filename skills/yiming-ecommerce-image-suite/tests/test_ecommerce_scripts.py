@@ -50,64 +50,62 @@ class TestEcommerceScripts(unittest.TestCase):
             data2 = json.loads(res2.stdout)
             self.assertTrue(data2["pass"])
             self.assertGreaterEqual(data2["metrics"]["coverage"], 0.85)
-            self.assertGreaterEqual(data2["metrics"]["width"], 1000)
+            self.assertGreaterEqual(data2["metrics"]["width"], 800)
 
-    def test_stitch_long_image_and_slices(self) -> None:
+    def test_stitch_long_image_platform_presets(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
-            s1 = tmp / "b_first.png"
-            s2 = tmp / "a_second.png"
-            _make_sample_image(s1, (1000, 1200), (255, 255, 255), (100, 100, 900, 1100))
-            _make_sample_image(s2, (1000, 1200), (240, 240, 240), (100, 100, 900, 1100))
-            out = tmp / "detail-750.jpg"
+            s1 = tmp / "s1.png"
+            s2 = tmp / "s2.png"
+            _make_sample_image(s1, (1000, 1400), (255, 255, 255), (100, 100, 900, 1300))
+            _make_sample_image(s2, (1000, 1400), (240, 240, 240), (100, 100, 900, 1300))
 
-            res = subprocess.run(
-                [
-                    sys.executable,
-                    str(SCRIPTS_DIR / "stitch_long_image.py"),
-                    str(s1),
-                    str(s2),
-                    "--width",
-                    "750",
-                    "--slice",
-                    "1000",
-                    "--out",
-                    str(out),
-                ],
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(res.returncode, 0, res.stderr)
-            with Image.open(out) as im:
-                self.assertEqual(im.size, (750, 1800))
-            slices = sorted((tmp / "detail-750-slices").glob("*.jpg"))
-            self.assertEqual(len(slices), 2)
+            for platform, max_kb in (("taobao", 500), ("xiaohongshu", 2000), ("douyin", 1000), ("kuaishou", 3000), ("weixin", 3000)):
+                out = tmp / f"{platform}-detail.jpg"
+                res = subprocess.run(
+                    [
+                        sys.executable,
+                        str(SCRIPTS_DIR / "stitch_long_image.py"),
+                        str(s1),
+                        str(s2),
+                        "--platform",
+                        platform,
+                        "--out",
+                        str(out),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(res.returncode, 0, f"{platform}: {res.stderr}")
+                with Image.open(out) as im:
+                    self.assertEqual(im.size, (750, 2100))
+                slices = sorted((tmp / f"{platform}-detail-slices").glob("*.jpg"))
+                self.assertEqual(len(slices), 2)
+                for sp in slices:
+                    self.assertLessEqual(sp.stat().st_size, max_kb * 1024)
 
-    def test_crop_to_modules_presets_and_custom(self) -> None:
+    def test_crop_to_modules_domestic_presets(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             tmp = Path(td)
             src = tmp / "src.png"
-            out_preset = tmp / "xhs.jpg"
-            out_custom = tmp / "custom.jpg"
             _make_sample_image(src, (1200, 1200), (255, 255, 255), (200, 200, 1000, 1000))
 
-            r1 = subprocess.run(
-                [sys.executable, str(SCRIPTS_DIR / "crop_to_modules.py"), str(src), "--preset", "xhs-cover", "--out", str(out_preset)],
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(r1.returncode, 0, r1.stderr)
-            with Image.open(out_preset) as im:
-                self.assertEqual(im.size, (1080, 1440))
-
-            r2 = subprocess.run(
-                [sys.executable, str(SCRIPTS_DIR / "crop_to_modules.py"), str(src), "--size", "970x600", "--out", str(out_custom)],
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual(r2.returncode, 0, r2.stderr)
-            with Image.open(out_custom) as im:
-                self.assertEqual(im.size, (970, 600))
+            cases = [
+                ("main-3x4", (750, 1000)),
+                ("xhs-cover", (1080, 1440)),
+                ("vertical-poster", (1080, 1920)),
+                ("taobao-mobile-banner", (750, 390)),
+            ]
+            for preset, expected in cases:
+                out = tmp / f"{preset}.jpg"
+                r = subprocess.run(
+                    [sys.executable, str(SCRIPTS_DIR / "crop_to_modules.py"), str(src), "--preset", preset, "--out", str(out)],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(r.returncode, 0, r.stderr)
+                with Image.open(out) as im:
+                    self.assertEqual(im.size, expected)
 
     def test_make_grid(self) -> None:
         with tempfile.TemporaryDirectory() as td:
@@ -138,7 +136,6 @@ class TestEcommerceScripts(unittest.TestCase):
             prompt_tpl = tmp / "tpl.txt"
             prompt_tpl.write_text("Replace background with {bg}", encoding="utf-8")
 
-            # 1) Dry-run plan mode
             r_plan = subprocess.run(
                 [
                     sys.executable,
@@ -161,7 +158,6 @@ class TestEcommerceScripts(unittest.TestCase):
             self.assertEqual(plan_data["total_jobs"], 4)
             self.assertEqual(plan_data["pending_jobs"], 4)
 
-            # 2) Exec mode with budget cap = 2 (using simple cp to simulate an external image CLI)
             r_exec1 = subprocess.run(
                 [
                     sys.executable,
@@ -187,7 +183,6 @@ class TestEcommerceScripts(unittest.TestCase):
             self.assertEqual(d1["ok"], 2)
             self.assertTrue(d1["budget_capped"])
 
-            # 3) Resume run -> should skip first 2 and finish remaining 2
             r_exec2 = subprocess.run(
                 [
                     sys.executable,

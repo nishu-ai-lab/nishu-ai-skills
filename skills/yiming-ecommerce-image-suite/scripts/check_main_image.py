@@ -3,7 +3,7 @@
 
 Examples:
   python3 check_main_image.py product.png
-  python3 check_main_image.py product.png --min-coverage 0.85 --min-size 1000 --json
+  python3 check_main_image.py product.png --min-coverage 0.85 --min-size 800 --json
   python3 check_main_image.py product.png --fix fixed.jpg
 
 Checks:
@@ -75,7 +75,7 @@ def fix(
     out: str,
     tolerance: int = 8,
     target: float = 0.87,
-    min_size: int = 1000,
+    min_size: int = 800,
 ) -> str:
     rgb = np.asarray(img.convert("RGB")).copy()
     dist = 255 - rgb.min(axis=2)
@@ -104,7 +104,7 @@ def fix(
 def evaluate(
     image_path: str,
     min_coverage: float = 0.85,
-    min_size: int = 1000,
+    min_size: int = 800,
     tolerance: int = 3,
     fix_out: str | None = None,
 ) -> dict:
@@ -156,7 +156,7 @@ def main() -> None:
     )
     ap.add_argument("image", help="待检测的主图路径")
     ap.add_argument("--min-coverage", type=float, default=0.85, help="主体最小占比，默认 0.85")
-    ap.add_argument("--min-size", type=int, default=1000, help="最长边最小像素，默认 1000")
+    ap.add_argument("--min-size", type=int, default=800, help="最长边最小像素，默认 800（高清放大建议 1600）")
     ap.add_argument("--tolerance", type=int, default=3, help="判定纯白的最大色差容差，默认 3")
     ap.add_argument("--fix", metavar="OUT", help="自动修复近白底与主体占比并输出到指定路径")
     ap.add_argument("--json", action="store_true", help="以 JSON 格式输出检测结果")

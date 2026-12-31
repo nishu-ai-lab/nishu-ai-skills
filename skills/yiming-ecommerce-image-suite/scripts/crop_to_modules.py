@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Resize and centre-crop an image to exact e-commerce platform / Amazon A+ module sizes.
+"""Resize and centre-crop an image to standard China e-commerce platform sizes
+(Taobao/Tmall, Xiaohongshu, Douyin, Kuaishou, WeChat Shop).
 
 Examples:
   python3 crop_to_modules.py --list
-  python3 crop_to_modules.py raw.png --preset aplus-header --out out/header.jpg
-  python3 crop_to_modules.py raw.png --preset xhs-cover --out out/xhs-3x4.jpg
-  python3 crop_to_modules.py raw.png --size 1464x600 --out out/custom.jpg
+  python3 crop_to_modules.py raw.png --preset main-3x4 --out out/main-750x1000.jpg
+  python3 crop_to_modules.py raw.png --preset xhs-cover --out out/xhs-1080x1440.jpg
+  python3 crop_to_modules.py raw.png --size 750x1200 --out out/custom.jpg
 
 Requires: pillow
 """
@@ -21,33 +22,25 @@ except ImportError:
     sys.exit("缺少依赖，请先安装：pip install pillow")
 
 PRESETS: dict[str, tuple[int, int]] = {
-    # Amazon A+ modules
-    "aplus-header": (970, 600),
-    "aplus-overlay": (970, 300),
-    "aplus-logo": (600, 180),
-    "aplus-tile300": (300, 300),
-    "aplus-tile220": (220, 220),
-    "aplus-sidebar-main": (300, 400),
-    "aplus-sidebar": (350, 175),
-    "aplus-comparison": (150, 300),
-    "aplus-brand-story": (1464, 625),
-    "aplus-premium": (1464, 600),
-    "aplus-premium-mobile": (600, 450),
-    # Multi-platform covers & banners
+    # 五平台通用主图与导购竖图
+    "main-1x1": (800, 800),
+    "main-1x1-hd": (1600, 1600),
+    "main-3x4": (750, 1000),
     "xhs-cover": (1080, 1440),
-    "square-main": (1600, 1600),
-    "square-2000": (2000, 2000),
-    "taobao-banner": (1920, 600),
+    # 五平台 750 宽详情单屏
+    "detail-screen": (750, 1000),
+    "detail-tall": (750, 1500),
+    # 店铺横幅与直播/大促竖版海报
+    "taobao-pc-banner": (1920, 600),
     "taobao-mobile-banner": (750, 390),
-    "shopee-banner": (1200, 600),
-    "tiktok-banner": (1080, 1920),
+    "vertical-poster": (1080, 1920),
 }
 
 
 def parse_size(size_str: str) -> tuple[int, int]:
     parts = size_str.lower().split("x")
     if len(parts) != 2 or not parts[0].isdigit() or not parts[1].isdigit():
-        raise ValueError(f"无效尺寸格式: {size_str}（示例：1464x600）")
+        raise ValueError(f"无效尺寸格式: {size_str}（示例：750x1000）")
     w, h = int(parts[0]), int(parts[1])
     if w <= 0 or h <= 0:
         raise ValueError("宽高必须为正整数")
@@ -72,10 +65,10 @@ def main() -> None:
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("image", nargs="?", help="输入图片路径")
-    ap.add_argument("--list", action="store_true", help="列出全部内置平台与 A+ 尺寸预设")
+    ap.add_argument("--list", action="store_true", help="列出全部国内五平台常用尺寸预设")
     g = ap.add_mutually_exclusive_group()
-    g.add_argument("--preset", choices=sorted(PRESETS), help="使用内置平台/A+ 尺寸预设")
-    g.add_argument("--size", help="自定义尺寸 WxH（例如 1464x600）")
+    g.add_argument("--preset", choices=sorted(PRESETS), help="使用内置国内平台尺寸预设")
+    g.add_argument("--size", help="自定义尺寸 WxH（例如 750x1000）")
     ap.add_argument("--quality", type=int, default=90, help="JPEG 压缩质量，默认 90")
     ap.add_argument("--out", help="输出文件路径")
     a = ap.parse_args()
