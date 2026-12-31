@@ -1,12 +1,12 @@
 # nishu-ai-skills
 
-一套面向 **服装企业 AI 增长与经营系统**、**AI 商业视觉生产**、**社媒爆款内容复刻**、**音视频无损处理** 与 **桌面效率自动化** 的 **Agent Skills** 源码开放合集（全系列统一 `yiming-*` 前缀，共 **16 个技能**；**个人学习免费，公司/团队使用及商用须获版权方书面授权**），兼容 Codex、Claude Code、Antigravity、Cursor、WorkBuddy 等支持 `SKILL.md` 规范的 AI 编程与创作助手。
+一套面向 **服装企业 AI 增长与经营系统**、**AI 商业视觉生产**、**社媒爆款内容复刻**、**音视频无损处理** 与 **桌面效率自动化** 的 **Agent Skills** 源码开放合集（全系列统一 `yiming-*` 前缀，共 **17 个技能**；**个人学习免费，公司/团队使用及商用须获版权方书面授权**），兼容 Codex、Claude Code、Antigravity、Cursor、WorkBuddy 等支持 `SKILL.md` 规范的 AI 编程与创作助手。
 
 每个技能都可以**独立安装、按需调用**：既支持纯对话 / 纯提示词零依赖使用，也内置了经过真实产线验证的本地校验、经营测算与自动化脚本。
 
 ---
 
-## 收录技能（共 16 个 `yiming-*` 技能）
+## 收录技能（共 17 个 `yiming-*` 技能）
 
 ### 一、服装企业 AI 增长与经营体系（8 个技能）
 
@@ -21,12 +21,13 @@
 | [`yiming-content-studio`](skills/yiming-content-studio/SKILL.md) | **服装社媒内容洞察与爆款生产（9 模块）**：包含竞品爆款因子分析、**翼明自有服装七阶段消费者决策路径**（`Match → Stop & Click → Self-Relevance → Trust → Outcome Value → Risk Reversal → Action` + O/I/R 证据分层）、长尾词洞察、爆款词库与 5 套穿搭框架、品牌提示词生成器、封面四维与视觉母版、种草视频拉片 SOP、服装 AI 真实随拍生图与 48h/周报/仪表盘运营三件套 | 服装小红书/抖音爆款拆解、单视频七阶段诊断、内容元素中台搭建、图文/视频批产与投放周报 | 零依赖纯提示词与 SOP 模块，适配任意主流多模态 Agent |
 | [`yiming-ceo-strategy`](skills/yiming-ceo-strategy/SKILL.md) | **服装老板高阶战略与复盘指令集（5 模块）**：反推原点穿衣人群与激增生活方式身份/确定性情绪看板、超越竞品爆文与 6 类搜索页承接矩阵、杠杆战略与胜负手 CEO 参谋、换季增长重做查账与机会地图 SOP、AI 时代服装团队成长月度复盘 | 服装创始人战略聚焦、人群破圈、搜索页矩阵布局、换季查账与月度团队成长 1v1 复盘 | 零依赖纯高阶战略与管理复盘模块，已全面参数化 |
 
-### 二、AI 商业视觉、内容创作与桌面效率（8 个技能）
+### 二、AI 商业视觉、内容创作与桌面效率（9 个技能）
 
 | 技能目录 | 核心能力 | 适用场景 | 依赖说明 |
 | :--- | :--- | :--- | :--- |
 | [`yiming-commercial-face-three-view`](skills/yiming-commercial-face-three-view/SKILL.md) | **商业时尚模特人脸三视图**：中文自然选角问答、12 类原创防撞脸矩阵、多图分部位借鉴、按版本定向修脸、35°–40° 双锚派生侧脸、1:1 毛孔微距对照与 16:9 双眼齐平三联拼图 | AI 商业模特建档、锁脸换装/生视频母图制作、皮肤真实感与骨相返修 | 选角与提示词零依赖；本地预检、转角测算与拼图脚本需 macOS（Apple Vision / Swift）+ Python/`uv`；批产脚本可选接 LibTV CLI |
 | [`yiming-cover-scene-extractor`](skills/yiming-cover-scene-extractor/SKILL.md) | **爆款封面图纯净空场景提取**：以「高还原四段式精拆」为核心，彻底清除人物、随身私物、主投影、接触暗晕、亮衣色溢、镜面/玻璃倒影、路人与花字水印，1:1 保留构图占比与光影 | 社媒爆款封面抠空景、下游换装/OOTD 场景底图复刻、大遮挡两步渐进清理 | 纯提示词模式零依赖（含中英双语模板与 6 套实战范例，适配任意图像编辑模型）；可选通过 `extract_scene.py` 接入 LibTV CLI 一键出图 |
+| [`yiming-ecommerce-image-suite`](skills/yiming-ecommerce-image-suite/SKILL.md) | **电商全套商品出图与后处理工作台（12 场景一体化 · 模型无关）**：涵盖亚马逊/全平台白底主图、生活场景图、模特试穿、多角度套图、卖点信息图、尺寸规格图、大促 Banner、小红书 3:4 封面、淘宝/抖店 750 详情长图、亚马逊 A+ 模块、批量换底换色与整套图总调度 | 电商新品整套上架图规划与出图、白底主图合规修复、750 宽详情长图拼接切片、A+/多平台尺寸裁切与整目录批量换底 | 不预设也不绑定任何多模态生图模型（优先用当前环境或用户指定工具，无工具交付提示词）；内置 5 个本地 Python 后处理与批处理调度脚本（依赖 `Pillow`、`numpy`） |
 | [`yiming-png-lossless-copy`](skills/yiming-png-lossless-copy/SKILL.md) | **原画质副本 2.0（图片元数据与隐形标识检查/清理）**：本地离线检查 PNG、APNG、JPEG、WebP、HEIC 的来源、C2PA 凭证与 AIGC 字段，并按需批量无损清理元数据另存原画质副本，逐帧核验像素、色彩与方向 | 图片来源/内容凭证核验、清理 EXIF/XMP/IPTC/C2PA/AIGC 等元数据并保留原始画面压缩数据、跨渠道下载图差异对比 | 全程本地离线运行，不上传外网；需 Python 3.11+（`uv`）、FFmpeg、Perl/ExifTool（内置 `setup.sh` 一键装配独立环境） |
 | [`yiming-video-clean`](skills/yiming-video-clean/SKILL.md) | **短视频元数据与编码指纹无损清洗**：本地流式体检并零重编码清除 MP4/MOV/M4V 中的 C2PA、XMP、AIGC 隐形字段、编码器指纹（Lavf / Lavc / x264 / x265 / ffmpeg）与 H.264/HEVC SEI 单元，支持自动复检与逐帧解码 MD5 核验 | AI 短视频成片发布前体检、无损清除隐形标识与编码器指纹、整目录批量清洗 | 纯本地离线、零第三方 Python 包依赖；仅需 Python 3 与 `ffmpeg` / `ffprobe` |
 | [`yiming-video-to-live-photo`](skills/yiming-video-to-live-photo/SKILL.md) | **双格式视频转实况图**：将本地 MP4/MOV/M4V 一键转为苹果原生实况图（可 AirDrop 进 iPhone 相册的 `.pvt` 包 + 配对 JPG/MOV）与安卓/通用单文件动态 JPG（`*_MP.jpg`），支持小红书单视频/二宫格/三连/四宫格实况拼图、倍速裁切、自定义封面与逐字节校验 | 视频转 iPhone / 安卓实况图、小红书 3:4 多图实况拼图、微信 3 秒实况图、整目录批转 | 纯本地离线、零第三方 Python 包依赖；需 Python 3、`ffmpeg` / `ffprobe`、`node` 及 macOS `swiftc`（生成苹果 `.pvt` 格式时自动编译） |
@@ -43,7 +44,7 @@
 ### 方式一：使用 `skills` CLI 安装（推荐）
 
 ```bash
-# 安装本仓库全部 16 个技能
+# 安装本仓库全部 17 个技能
 npx skills add nishu-ai-lab/nishu-ai-skills
 
 # 按需安装【服装企业 AI 增长与经营体系】技能
@@ -59,6 +60,7 @@ npx skills add nishu-ai-lab/nishu-ai-skills --skill yiming-ceo-strategy
 # 按需安装【商业视觉、内容创作与桌面效率】技能
 npx skills add nishu-ai-lab/nishu-ai-skills --skill yiming-commercial-face-three-view
 npx skills add nishu-ai-lab/nishu-ai-skills --skill yiming-cover-scene-extractor
+npx skills add nishu-ai-lab/nishu-ai-skills --skill yiming-ecommerce-image-suite
 npx skills add nishu-ai-lab/nishu-ai-skills --skill yiming-png-lossless-copy
 npx skills add nishu-ai-lab/nishu-ai-skills --skill yiming-video-clean
 npx skills add nishu-ai-lab/nishu-ai-skills --skill yiming-video-to-live-photo
@@ -243,7 +245,30 @@ cp -R skills/* ~/.agents/skills/
   ```
 - 详见 [skills/yiming-media-sort-showcase/SKILL.md](skills/yiming-media-sort-showcase/SKILL.md)、[四轮自然口语引导指南](skills/yiming-media-sort-showcase/references/guided-dialogue.md) 与 [动态分类体系与打标规范](skills/yiming-media-sort-showcase/references/taxonomy-and-rules.md)。
 
-### 9–16. 服装企业 AI 增长与经营体系（8 个 `yiming-*` 闭环技能）
+### 9. `yiming-ecommerce-image-suite` — 电商全套商品出图与本地后处理（模型无关）
+
+- **纯对话 / 套图规划模式**：发一张商品图并说“用 `yiming-ecommerce-image-suite` 给这款商品规划亚马逊 7 张图（或淘宝 5 主图 + 详情页）”，Agent 会先锁定商品身份、列清套图计划，再优先调用当前环境或你指定的生图能力（无生图工具时输出可直接复制的提示词）。
+- **本地合规检测、拼接切片、平台裁切与批处理调度**：
+  ```bash
+  # 白底主图纯白度 + 85% 占比检查并一键修复
+  uv run --with pillow --with numpy python skills/yiming-ecommerce-image-suite/scripts/check_main_image.py \
+    product.png --fix product-fixed.jpg
+
+  # 淘宝/抖店 750 宽详情长图拼接与 1546px 自动切片
+  uv run --with pillow python skills/yiming-ecommerce-image-suite/scripts/stitch_long_image.py \
+    s01.png s02.png s03.png --width 750 --slice 1546 --out out/detail-750.jpg
+
+  # 亚马逊 A+ / 小红书 3:4 / 大促 Banner 精准裁切
+  uv run --with pillow python skills/yiming-ecommerce-image-suite/scripts/crop_to_modules.py \
+    raw.png --preset xhs-cover --out out/xhs-3x4.jpg
+
+  # 模型无关批量换底规划（生成展开后的提示词与 manifest.json，支持 --exec-cmd 挂接任意生图命令）
+  python3 skills/yiming-ecommerce-image-suite/scripts/batch_runner.py \
+    ./photos ./out --prompt-file swap_bg.txt --max-images 40 --dry-run
+  ```
+- 详见 [skills/yiming-ecommerce-image-suite/SKILL.md](skills/yiming-ecommerce-image-suite/SKILL.md)。
+
+### 10–17. 服装企业 AI 增长与经营体系（8 个 `yiming-*` 闭环技能）
 
 推荐按「**找增量 → 做内容 → 算真账 → 沉淀驾驶舱**」四步组合使用：
 
